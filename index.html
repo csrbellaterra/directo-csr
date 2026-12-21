@@ -158,6 +158,27 @@
   .part .ck{width:42px;height:42px;border-radius:12px;background:rgba(15,94,254,.15);color:#7fa4ff;display:grid;place-items:center;margin-bottom:16px;transition:transform .6s cubic-bezier(.34,1.56,.64,1) .3s;transform:scale(0)}
   .part.in .ck{transform:none}
   .part .ck svg{width:20px;height:20px}
+  /* cada tarjeta se ilumina por turnos y su icono se mueve */
+  .part{transition:transform .4s var(--ease),border-color .4s;animation:spot 6s ease-in-out infinite}
+  .part:nth-child(2){animation-delay:1.5s}.part:nth-child(3){animation-delay:3s}.part:nth-child(4){animation-delay:4.5s}
+  @keyframes spot{0%,30%,100%{border-color:#2b2c2c;transform:none;box-shadow:none}10%,20%{border-color:#0f5efe;transform:translateY(-6px);box-shadow:0 20px 40px -18px rgba(15,94,254,.6)}}
+  .part.in .ck svg{animation:var(--anim) 2.4s ease-in-out infinite}
+  .part:nth-child(1){--anim:wiggle}.part:nth-child(3){--anim:twinkle}.part:nth-child(4){--anim:pulse}
+  @keyframes wiggle{0%,60%,100%{transform:none}70%{transform:rotate(-14deg) scale(1.1)}80%{transform:rotate(12deg) scale(1.1)}90%{transform:rotate(-6deg)}}
+  @keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(72deg);color:#f2c94c}}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+  .part:nth-child(4) .ck{position:relative}
+  .part.in:nth-child(4) .ck::after{content:"";position:absolute;inset:0;border-radius:12px;border:2px solid #7fa4ff;animation:ripple 2.4s ease-out infinite}
+  @keyframes ripple{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
+  .bars rect{transform-box:fill-box;transform-origin:bottom}
+  .part.in .bars rect{animation:vote 2.4s ease-in-out infinite}
+  .bars rect:nth-child(2){animation-delay:.3s!important}.bars rect:nth-child(3){animation-delay:.6s!important}
+  @keyframes vote{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+  .dots{position:absolute;display:flex;gap:2px;top:50%;left:50%;transform:translate(-50%,-62%)}
+  .dots i{width:3px;height:3px;border-radius:50%;background:currentColor;animation:typing 1.2s infinite}
+  .dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+  @keyframes typing{0%,60%,100%{opacity:.25}30%{opacity:1}}
+  .part:nth-child(1) .ck{position:relative}
   .part b{display:block;font-size:16px}
   .part span{color:#9a9a9a;font-size:14px}
   .dark{background:var(--dark);color:#fff}
@@ -316,8 +337,8 @@
     <p class="lead rv">Noticias reales, la mirada de la IA y una entrevista cada semana.</p>
   </div>
   <div class="parts">
-    <div class="part rv"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><b>Pregunta en el chat</b><span>Desde el primer minuto.</span></div>
-    <div class="part rv"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 20V10M12 20V4M18 20v-7"/></svg></span><b>Vota el tema</b><span>Cada jueves en Telegram.</span></div>
+    <div class="part rv"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="dots"><i></i><i></i><i></i></span></span><b>Pregunta en el chat</b><span>Desde el primer minuto.</span></div>
+    <div class="part rv"><span class="ck"><svg class="bars" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="8" width="4" height="12" rx="1.5"/><rect x="10" y="3" width="4" height="17" rx="1.5"/><rect x="16" y="11" width="4" height="9" rx="1.5"/></svg></span><b>Vota el tema</b><span>Cada jueves en Telegram.</span></div>
     <div class="part rv"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><b>Sal en el directo</b><span>Cada semana destacamos a alguien.</span></div>
     <div class="part rv"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4-2.5z" fill="currentColor"/></svg></span><b>Compártelo</b><span>Un clip de 60 segundos.</span></div>
   </div>
@@ -331,7 +352,7 @@
         <li><span><b>Qué es Corsair y el CSR</b>, en dos minutos.</span></li>
         <li><span><b>Tertul-IA</b> sobre salud, economía y planeta.</span></li>
         <li><span><b>Entrevista</b> con un invitado que desvelamos pronto.</span></li>
-        <li><span><b>Agenda:</b> CCE el 16 y Corsair Day el 30 de enero.</span></li>
+        <li><span><b>Próximos eventos presenciales</b>, que desvelamos en el directo.</span></li>
       </ul>
     </div>
     <div class="card side rv">
