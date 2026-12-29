@@ -149,7 +149,9 @@
   /* qué verás: lista a la izquierda, imagen a la derecha */
   .see{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;margin-top:48px;align-items:center}
   .tabs{display:grid;gap:10px}
-  .tab{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:18px;padding:20px 22px;position:relative;transition:background .25s,border-color .25s,box-shadow .25s}
+  .tab{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:18px;padding:20px 22px 20px 88px;min-height:88px;position:relative;transition:background .25s,border-color .25s,box-shadow .25s}
+  .ti{position:absolute;left:22px;top:20px;width:48px;height:48px;border-radius:14px;background:var(--c);color:#fff;display:grid;place-items:center}
+  .ti svg{width:24px;height:24px}
   .tab b{display:block;font-size:18px;font-weight:600;padding-right:28px}
   .tab span{display:block;color:var(--muted-2);font-size:15px;margin-top:4px}
   .tab::after{content:"→";position:absolute;right:22px;top:19px;color:var(--muted);transition:color .25s}
@@ -163,11 +165,11 @@
   .see .go{grid-column:1/-1;text-align:center;margin-top:20px}
 
   /* qué recibes */
-  .gets{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
-  .get{border:1px solid #2b2c2c;border-radius:18px;padding:24px;background:var(--dark-2)}
-  .get svg{width:26px;height:26px;color:#7fa4ff;margin-bottom:18px;display:block}
+  .gets{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+  .get{border-radius:20px;padding:28px;background:#fff;color:var(--ink)}
+  .get svg{width:52px;height:52px;padding:13px;border-radius:15px;background:var(--blue);color:#fff;margin-bottom:20px;display:block}
   .get b{display:block;font-size:17px;font-weight:600;line-height:1.3}
-  .get span{display:block;color:#a8a8a8;font-size:15px;margin-top:6px}
+  .get span{display:block;color:var(--muted-2);font-size:15px;margin-top:6px}
 
   /* faq */
   .faq{max-width:720px;margin:40px auto 0;display:grid;gap:10px}
@@ -210,7 +212,6 @@
 
   @media (max-width:960px){
     .hero-grid{grid-template-columns:1fr;gap:0}
-    .gets{grid-template-columns:1fr 1fr}
     .see{grid-template-columns:1fr}
     .sticky{display:block}
     /* primera pantalla completa: qué es, cuándo y un solo botón; el formulario, justo debajo */
@@ -237,8 +238,9 @@
     .card{padding:24px}.cards .card{display:grid;grid-template-columns:60px 1fr;gap:0 16px;align-items:center}
     .ic{margin:0;grid-row:span 2}
     .card h3{margin:0;font-size:26px}
-    .tab{padding:16px 18px}.tab::after{top:15px;right:18px}
-    .get{padding:18px}
+    .tab{padding:14px 16px 14px 70px;min-height:68px}.tab:not([aria-selected=true]){display:flex;align-items:center}.ti{left:14px;top:14px;width:40px;height:40px;border-radius:12px}.ti svg{width:20px;height:20px}.tab::after{top:20px;right:16px}
+    .gets{grid-template-columns:1fr;gap:12px}
+    .get{padding:20px;display:grid;grid-template-columns:52px 1fr;column-gap:16px;align-items:center}.get svg{margin:0;grid-row:span 2}.get b{align-self:end}.get span{align-self:start;margin-top:2px}
     footer .wrap{flex-direction:column}
   }
   @media (max-width:600px){
@@ -257,7 +259,7 @@
     .hero-cta{margin-top:16px}.hero-cta .btn{height:54px}.hero-cta small{margin-top:8px}
   }
   @media (min-width:601px) and (max-width:960px){.hero-cta{max-width:420px;width:100%}}
-  @media (max-width:360px){.gets,.two{grid-template-columns:1fr}}
+  @media (max-width:360px){.two{grid-template-columns:1fr}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}.ic{transform:none}}
 </style>
 </head>
@@ -306,8 +308,7 @@
       <div><label for="nacimiento">Año de nacimiento</label><input id="nacimiento" name="nacimiento" type="text" inputmode="numeric" autocomplete="bday-year" maxlength="4" placeholder="Ej.: 1975" required></div>
       <input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="oks">
-        <label class="ok"><input type="checkbox" id="acepto" required><span>Acepto la <a onclick="event.preventDefault();priv.showModal()">política de privacidad</a> y que me aviséis del directo por email y WhatsApp.</span></label>
-        <label class="ok"><input type="checkbox" id="newsletter"><span>Quiero recibir también la newsletter mensual.</span></label>
+        <label class="ok"><input type="checkbox" id="acepto" required><span>Acepto la <a onclick="event.preventDefault();priv.showModal()">política de privacidad</a> y recibir por email y WhatsApp los avisos del directo y la newsletter mensual.</span></label>
       </div>
       <p class="err" id="err" role="alert"></p>
       <button class="btn btn-go" id="send" type="submit">Registrarme gratis →</button>
@@ -340,10 +341,10 @@
   <div class="center"><h2 class="rv">Qué verás en <span class="accent">30 minutos</span></h2></div>
   <div class="see rv">
     <div class="tabs" role="tablist" aria-label="Contenido del directo">
-      <button class="tab" role="tab" type="button" id="t0" aria-controls="pic" aria-selected="true"><b>Qué es Corsair y el CSR</b><span>Cómo un residuo plástico se convierte en aceite reutilizable, explicado en dos minutos.</span></button>
-      <button class="tab" role="tab" type="button" id="t1" aria-controls="pic" aria-selected="false"><b>Tertul-IA</b><span>Las noticias de la semana sobre salud, riqueza y relaciones, comentadas con ayuda de la inteligencia artificial.</span></button>
-      <button class="tab" role="tab" type="button" id="t2" aria-controls="pic" aria-selected="false"><b>La entrevista</b><span>Una conversación cercana con un invitado que desvelaremos pronto.</span></button>
-      <button class="tab" role="tab" type="button" id="t3" aria-controls="pic" aria-selected="false"><b>Próximos eventos presenciales</b><span>Dónde y cuándo podemos vernos en persona. Lo contamos en el directo.</span></button>
+      <button class="tab" role="tab" type="button" id="t0" aria-controls="pic" aria-selected="true"><i class="ti" style="--c:var(--rel)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H5a2 2 0 0 1-1.700-3l2.500-4.300M9.500 5.500l1-1.600a1.800 1.800 0 0 1 3 0L16 8M17.500 11.500L20.700 16A2 2 0 0 1 19 19h-7"/><path d="M3.200 12.500l2.700-.9.900 2.700M16.700 5.200L16 8l-2.800-.6M14.300 16.700L12 19l2.300 2.300"/></svg></i><b>Qué es Corsair y el CSR</b><span>Cómo un residuo plástico se convierte en aceite reutilizable, explicado en dos minutos.</span></button>
+      <button class="tab" role="tab" type="button" id="t1" aria-controls="pic" aria-selected="false"><i class="ti" style="--c:var(--blue)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4l1.900 5.100L18 11l-5.100 1.900L11 18l-1.900-5.100L4 11l5.100-1.900z"/><path d="M19 3v4M17 5h4M19 17v3M17.500 18.500h3"/></svg></i><b>Tertul-IA</b><span>Las noticias de la semana sobre salud, riqueza y relaciones, comentadas con ayuda de la inteligencia artificial.</span></button>
+      <button class="tab" role="tab" type="button" id="t2" aria-controls="pic" aria-selected="false"><i class="ti" style="--c:var(--salud)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></i><b>La entrevista</b><span>Una conversación cercana con un invitado que desvelaremos pronto.</span></button>
+      <button class="tab" role="tab" type="button" id="t3" aria-controls="pic" aria-selected="false"><i class="ti" style="--c:var(--riq)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></i><b>Próximos eventos presenciales</b><span>Dónde y cuándo podemos vernos en persona. Lo contamos en el directo.</span></button>
     </div>
     <div class="pic" id="pic" role="tabpanel" aria-labelledby="t0">
       <!-- Para poner fotos reales: sube la foto a img/ (formato 4:3) y cambia aquí el src -->
@@ -361,7 +362,6 @@
   <div class="gets">
     <div class="get rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 7l8.500 6 8.500-6"/></svg><b>Newsletter mensual</b><span>Lo más útil del mes, en un solo email.</span></div>
     <div class="get rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.500v7l5.500-3.500z"/></svg><b>La grabación del directo</b><span>Para verlo cuando te vaya bien.</span></div>
-    <div class="get rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15.500l2 2 4-4"/></svg><b>Acceso anticipado a eventos</b><span>Te enteras antes de los encuentros presenciales.</span></div>
     <div class="get rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.500 8.500 0 0 1-12.500 7.500L3.500 21l1.500-4.800A8.500 8.500 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/></svg><b>Canal de WhatsApp</b><span>Información y avisos, directos a tu móvil.</span></div>
   </div>
 </div></section>
@@ -393,7 +393,7 @@
 
 <dialog id="priv"><div class="in2">
   <h3>Privacidad</h3>
-  <p>Usamos tu nombre, email y teléfono para mandarte por email y WhatsApp el enlace, la grabación y los avisos del Directo CSR y de sus eventos. El año de nacimiento nos ayuda a conocer mejor a la audiencia. La newsletter mensual solo te llega si marcas su casilla. No vendemos ni cedemos tus datos a nadie.</p>
+  <p>Usamos tu nombre, email y teléfono para mandarte por email y WhatsApp el enlace, la grabación y los avisos del Directo CSR y de sus eventos. El año de nacimiento nos ayuda a conocer mejor a la audiencia. También te enviamos la newsletter mensual, y puedes darte de baja de ella cuando quieras. No vendemos ni cedemos tus datos a nadie.</p>
   <p>Se guardan en una hoja de cálculo privada a la que solo accede el equipo organizador. Puedes darte de baja o pedir que los borremos respondiendo a cualquiera de nuestros mensajes.</p>
   <button class="btn" onclick="priv.close()">Entendido</button>
 </div></dialog>
@@ -482,10 +482,10 @@
     if(form.web.value) return; // bot
     const d=new URLSearchParams(new FormData(form));
     d.delete('web');
-    const news=newsletter.checked?'Sí':'No', origen=new URLSearchParams(location.search).get('utm_source')||document.referrer||'directo';
-    d.set('nombre',form.nombre.value.trim()+' '+apellidos.value.trim()); d.set('whatsapp',tel); d.set('newsletter',news);
-    // Año y newsletter van también dentro de "origen": así no se pierden si la hoja aún no tiene esas columnas
-    d.set('origen',origen+' | Nacimiento: '+year+' | Newsletter: '+news);
+    const origen=new URLSearchParams(location.search).get('utm_source')||document.referrer||'directo';
+    d.set('nombre',form.nombre.value.trim()+' '+apellidos.value.trim()); d.set('whatsapp',tel); d.set('newsletter','Sí');
+    // El año va también dentro de "origen": así no se pierde si la hoja aún no tiene esa columna
+    d.set('origen',origen+' | Nacimiento: '+year);
     send.disabled=true; send.textContent='Enviando…';
     try{
       if(!ENDPOINT) throw 0;
