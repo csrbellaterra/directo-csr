@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cuida tu futuro · El Directo CSR</title>
-<meta name="description" content="Cada lunes, 45 minutos en directo para cuidar lo que más importa: tu salud, tu economía y el planeta. Estreno el lunes 11 de enero. Apúntate gratis.">
+<meta name="description" content="Cada lunes de 20:00 a 20:30 h, en directo: salud, riqueza y relaciones. Estreno el lunes 11 de enero. Regístrate gratis.">
 <meta property="og:title" content="Cuida tu futuro · El Directo CSR">
-<meta property="og:description" content="Cada lunes, 45 minutos en directo: salud, economía y planeta. Estreno el lunes 11 de enero. Apúntate gratis y te mandamos el enlace.">
-<meta property="og:image" content="https://csrbellaterra.github.io/directo-csr/img/og.png">
+<meta property="og:description" content="Cada lunes de 20:00 a 20:30 h: salud, riqueza y relaciones. Estreno el lunes 11 de enero. Regístrate gratis y te mandamos el enlace.">
+<meta property="og:image" content="https://csrbellaterra.github.io/directo-csr/img/og.png?v=27">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#fcfcfc">
-<link rel="icon" href="img/logo.png">
-<link rel="apple-touch-icon" href="img/logo.png">
+<link rel="icon" href="img/logo.png?v=27">
+<link rel="apple-touch-icon" href="img/logo.png?v=27">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -19,7 +19,7 @@
   :root{
     --bg:#fcfcfc; --bg-2:#f8f8f8; --line:#ebebeb; --ink:#131313; --muted:#8d8d8d; --muted-2:#4d4d4d;
     --dark:#141414; --dark-2:#1a1a1a; --blue:#0f5efe; --blue-2:#0d48c8;
-    --salud:#f4a261; --eco:#e9c46a; --planeta:#2a9d8f;
+    --salud:#f4a261; --riq:#e9c46a; --rel:#2a9d8f;
     --serif:"Instrument Serif", ui-serif, Georgia, serif;
     --sans:-apple-system, "SF Pro Display", Inter, system-ui, "Segoe UI", Roboto, sans-serif;
     --r:20px; --ease:cubic-bezier(.165,.84,.44,1);
@@ -77,16 +77,11 @@
   .pill b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
   .pill svg{width:14px;height:14px;color:#fff}
 
-  /* cuenta atrás: hojitas de calendario pequeñas, con sus dos agujeros */
-  .count{display:flex;gap:10px;margin-top:26px}
-  .cd{position:relative;width:64px;background:#fff;border:1px solid var(--line);border-radius:10px;text-align:center;box-shadow:0 8px 18px -12px rgba(0,0,0,.3)}
-  .cd::before,.cd::after{content:"";position:absolute;top:-5px;width:5px;height:12px;border-radius:3px;background:#5a5a5a;box-shadow:inset 0 1px 1px rgba(255,255,255,.35);z-index:2}
-  .cd::before{left:16px}.cd::after{right:16px}
-  .cd small{display:block;background:var(--blue);color:#fff;font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;padding:7px 0 4px;border-radius:9px 9px 0 0}
-  .cd b{display:block;position:relative;perspective:200px;font:600 24px/1 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
-  .cd b span{display:block;padding:9px 0 10px;background:#fff;border-radius:0 0 9px 9px}
-  .cd b .old{position:absolute;inset:0;transform-origin:50% 0;backface-visibility:hidden;animation:peel .5s cubic-bezier(.5,0,.75,0) forwards}
-  @keyframes peel{to{transform:rotateX(-100deg);opacity:0}}
+  /* cuenta atrás: una sola línea, días y horas */
+  .count{margin-top:24px;font-size:16px;color:var(--muted-2)}
+  .count b{font-weight:600;font-size:22px;color:var(--blue);font-variant-numeric:tabular-nums}
+  .what{font-size:18px;line-height:1.5;color:var(--muted-2);max-width:460px;margin-top:18px}
+  .hero-cta,.when{display:none}
   .estreno{font-size:15px;color:var(--muted-2);margin-bottom:14px;display:flex;align-items:center;gap:8px}
   .estreno strong{color:var(--ink)}
   .estreno::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);flex:none}
@@ -107,16 +102,13 @@
   .f input::placeholder{color:#b3b3b3}
   .f input:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(15,94,254,.12)}
   .opt{font-size:12px;color:var(--muted);font-weight:400}
-  .seg{display:flex;gap:8px}
-  .seg input{position:absolute;opacity:0;pointer-events:none}
-  .f .seg label{flex:1;text-align:center;margin:0;border:1px solid var(--line);background:var(--bg-2);border-radius:14px;padding:13px 10px;font-size:15px;color:var(--ink);cursor:pointer;transition:.2s}
-  .seg input:checked+label{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .seg input:focus-visible+label{outline:2px solid var(--blue);outline-offset:2px}
-  .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease),opacity .3s;opacity:0}
-  .more>div{overflow:hidden}
-  .more.open{grid-template-rows:1fr;opacity:1}
-  .more label{margin-top:2px}
-  .f .ok{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:12.5px;font-weight:400;color:var(--muted);line-height:1.45}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .tel{display:grid;grid-template-columns:112px 1fr;gap:8px}
+  .f select{width:100%;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2);color:var(--ink);font:16px var(--sans);padding:0 10px}
+  .f select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(15,94,254,.12)}
+  .f [aria-invalid=true]{border-color:#d93025}
+  .oks{display:grid;gap:10px}
+  .f .ok{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:13.5px;font-weight:400;color:var(--muted-2);line-height:1.45}
   .ok input{margin-top:1px;width:18px;height:18px;flex:none;accent-color:var(--blue)}
   .ok a{text-decoration:underline;cursor:pointer}
   .f .btn-go{width:100%;height:60px;font-size:17px}
@@ -151,49 +143,31 @@
   .card h3{margin-bottom:8px}
   .card p{color:var(--muted);font-size:15px}
 
-  /* participa */
-  .parts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:48px}
-  .part{border:1px solid #2b2c2c;border-radius:18px;padding:22px;background:var(--dark-2)}
-  .part .ck{width:42px;height:42px;border-radius:12px;background:rgba(15,94,254,.15);color:#7fa4ff;display:grid;place-items:center;margin-bottom:16px;transition:transform .6s cubic-bezier(.34,1.56,.64,1) .3s;transform:scale(0)}
-  .part.in .ck{transform:none}
-  .part .ck svg{width:20px;height:20px}
-  /* cada tarjeta se ilumina por turnos y su icono se mueve */
-  .part{transition:transform .4s var(--ease),border-color .4s;animation:spot 6s ease-in-out infinite}
-  .part:nth-child(2){animation-delay:1.5s}.part:nth-child(3){animation-delay:3s}.part:nth-child(4){animation-delay:4.5s}
-  @keyframes spot{0%,30%,100%{border-color:#2b2c2c;transform:none;box-shadow:none}10%,20%{border-color:#0f5efe;transform:translateY(-6px);box-shadow:0 20px 40px -18px rgba(15,94,254,.6)}}
-  .part.in .ck svg{animation:var(--anim) 2.4s ease-in-out infinite}
-  .part:nth-child(1){--anim:wiggle}.part:nth-child(3){--anim:twinkle}.part:nth-child(4){--anim:pulse}
-  @keyframes wiggle{0%,60%,100%{transform:none}70%{transform:rotate(-14deg) scale(1.1)}80%{transform:rotate(12deg) scale(1.1)}90%{transform:rotate(-6deg)}}
-  @keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(72deg);color:#f2c94c}}
-  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
-  .part:nth-child(4) .ck{position:relative}
-  .part.in:nth-child(4) .ck::after{content:"";position:absolute;inset:0;border-radius:12px;border:2px solid #7fa4ff;animation:ripple 2.4s ease-out infinite}
-  @keyframes ripple{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
-  .bars rect{transform-box:fill-box;transform-origin:bottom}
-  .part.in .bars rect{animation:vote 2.4s ease-in-out infinite}
-  .bars rect:nth-child(2){animation-delay:.3s!important}.bars rect:nth-child(3){animation-delay:.6s!important}
-  @keyframes vote{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
-  .dots{position:absolute;display:flex;gap:2px;top:50%;left:50%;transform:translate(-50%,-62%)}
-  .dots i{width:3px;height:3px;border-radius:50%;background:currentColor;animation:typing 1.2s infinite}
-  .dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
-  @keyframes typing{0%,60%,100%{opacity:.25}30%{opacity:1}}
-  .part:nth-child(1) .ck{position:relative}
-  .part b{display:block;font-size:16px}
-  .part span{color:#9a9a9a;font-size:14px}
   .dark{background:var(--dark);color:#fff}
   .dark .lead{color:#9a9a9a}
 
-  /* estreno */
-  .premiere{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:48px}
-  .premiere .card{background:#fff}
-  .agenda{list-style:none}
-  .agenda li{display:flex;gap:14px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line);font-size:16px;color:var(--muted-2)}
-  .agenda li:first-child{border-top:0;padding-top:0}
-  .agenda li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--blue);transform:translateY(-2px)}
-  .agenda b{color:var(--ink);font-weight:600}
-  .side{background:linear-gradient(160deg,#141414,#050526 75%,#0b3aa7)!important;color:#fff;border:0!important;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
-  .side .q{font-family:var(--serif);font-size:clamp(32px,3.4vw,44px);line-height:1.1}
-  .side .btn{width:100%}
+  /* qué verás: lista a la izquierda, imagen a la derecha */
+  .see{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;margin-top:48px;align-items:center}
+  .tabs{display:grid;gap:10px}
+  .tab{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:18px;padding:20px 22px;position:relative;transition:background .25s,border-color .25s,box-shadow .25s}
+  .tab b{display:block;font-size:18px;font-weight:600;padding-right:28px}
+  .tab span{display:block;color:var(--muted-2);font-size:15px;margin-top:4px}
+  .tab::after{content:"→";position:absolute;right:22px;top:19px;color:var(--muted);transition:color .25s}
+  .tab:hover{background:#fff}
+  .tab[aria-selected=true]{background:#fff;border-color:var(--blue);box-shadow:0 18px 40px -24px rgba(15,94,254,.55)}
+  .tab[aria-selected=true]::after{color:var(--blue)}
+  .tab:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .pic{position:relative;aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:#0a1440}
+  .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s var(--ease)}
+  .pic img.on{opacity:1}
+  .see .go{grid-column:1/-1;text-align:center;margin-top:20px}
+
+  /* qué recibes */
+  .gets{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+  .get{border:1px solid #2b2c2c;border-radius:18px;padding:24px;background:var(--dark-2)}
+  .get svg{width:26px;height:26px;color:#7fa4ff;margin-bottom:18px;display:block}
+  .get b{display:block;font-size:17px;font-weight:600;line-height:1.3}
+  .get span{display:block;color:#a8a8a8;font-size:15px;margin-top:6px}
 
   /* faq */
   .faq{max-width:720px;margin:40px auto 0;display:grid;gap:10px}
@@ -232,85 +206,117 @@
   .rv{opacity:0;transform:translateY(40px) scale(.97);filter:blur(6px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
   .rv.in{opacity:1;transform:none;filter:none}
   .hero .rv{transition-duration:1.2s}
+  .formcard.rv{transform:none} /* si se moviera, el salto al formulario no caería en su sitio */
 
   @media (max-width:960px){
-    .hero-grid{grid-template-columns:1fr;gap:40px}
-    .cards{grid-template-columns:1fr 1fr 1fr}
-    .parts{grid-template-columns:1fr 1fr}
-    .premiere{grid-template-columns:1fr}
+    .hero-grid{grid-template-columns:1fr;gap:0}
+    .gets{grid-template-columns:1fr 1fr}
+    .see{grid-template-columns:1fr}
     .sticky{display:block}
+    /* primera pantalla completa: qué es, cuándo y un solo botón; el formulario, justo debajo */
+    .hero{padding-top:0}
+    .intro{min-height:calc(100vh - 68px);min-height:calc(100svh - 68px);display:flex;flex-direction:column;justify-content:center;padding:24px 0 28px}
+    .hero-cta{display:block;margin-top:28px}
+    .hero-cta .btn{width:100%;height:60px;font-size:18px}
+    .hero-cta small{display:block;text-align:center;margin-top:12px;font-size:14px;color:var(--muted-2)}
+    .when{display:block;margin-top:22px;font-size:17px;font-weight:600}
+    .count{margin-top:4px}
+    .estreno{display:none}
+    .formcard{scroll-margin-top:80px}
   }
   @media (max-width:700px){
     .cards{grid-template-columns:1fr}
   }
   @media (max-width:600px){
-    .wrap{padding:0 16px}
+    .wrap{padding:0 20px}
     section{padding:72px 0}
-    .hero{padding:32px 0 64px}
-    .count{margin-top:24px;justify-content:space-between}
+    .hero{padding-bottom:64px}
+    nav .btn{display:none}
+    .logo{font-size:21px}
     .formcard{padding:24px 18px;border-radius:24px}
     .card{padding:24px}.cards .card{display:grid;grid-template-columns:60px 1fr;gap:0 16px;align-items:center}
     .ic{margin:0;grid-row:span 2}
     .card h3{margin:0;font-size:26px}
-    .part{padding:18px}
+    .tab{padding:16px 18px}.tab::after{top:15px;right:18px}
+    .get{padding:18px}
     footer .wrap{flex-direction:column}
   }
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}.ic,.part .ck{transform:none}}
+  @media (max-width:600px){
+    h1{font-size:min(60px,16vw)}
+    .pills{gap:6px;margin-top:22px;flex-wrap:nowrap}
+    .pill{font-size:13px;gap:6px;padding:5px 10px 5px 5px}
+    .tab:not([aria-selected=true]) span{display:none}
+  }
+  /* móviles bajitos: que el botón se vea siempre sin bajar */
+  @media (max-width:600px) and (max-height:700px){
+    .intro{padding:10px 0 14px}
+    .hero .sub{font-size:24px}
+    .what{font-size:16px;margin-top:10px}
+    .when{font-size:16px;margin-top:12px}
+    .pills{margin-top:12px}
+    .hero-cta{margin-top:16px}.hero-cta .btn{height:54px}.hero-cta small{margin-top:8px}
+  }
+  @media (min-width:601px) and (max-width:960px){.hero-cta{max-width:420px;width:100%}}
+  @media (max-width:360px){.gets,.two{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}.ic{transform:none}}
 </style>
 </head>
 <body>
 
 <nav id="nav"><div class="wrap">
-  <a href="#" class="logo"><img src="img/logo.png" alt="">Directo CSR</a>
-  <a href="#apuntate" class="btn btn-go">Apúntate gratis</a>
+  <a href="#" class="logo"><img src="img/logo.png?v=27" alt="">Directo CSR - Todos los lunes</a>
+  <a href="#apuntate" class="btn btn-go">Regístrate gratis</a>
 </div></nav>
 
 <header class="hero">
   <i class="blob a"></i><i class="blob b"></i><i class="blob c"></i>
   <div class="wrap hero-grid">
-  <div>
+  <div class="intro">
     <h1 class="rv">Cuida <span class="accent">tu futuro</span></h1>
-    <p class="sub rv">El Directo CSR · cada lunes, 45 minutos</p>
-    <div class="rv">
-      <div class="count" aria-label="Cuenta atrás para el estreno">
-        <div class="cd"><small>días</small><b id="cd-d" data-v="--"><span>--</span></b></div>
-        <div class="cd"><small>horas</small><b id="cd-h" data-v="--"><span>--</span></b></div>
-        <div class="cd"><small>min</small><b id="cd-m" data-v="--"><span>--</span></b></div>
-        <div class="cd"><small>seg</small><b id="cd-s" data-v="--"><span>--</span></b></div>
-      </div>
-    </div>
+    <p class="sub rv">Directo CSR · de 20:00 a 20:30 h</p>
+    <p class="what rv">Un encuentro online, en directo y gratuito, para cuidar tu salud, tu riqueza y tus relaciones.</p>
+    <p class="when rv">Estreno: lunes 11 de enero, 20:00 h</p>
+    <div class="rv"><p class="count" id="count"></p></div>
     <div class="pills rv">
       <span class="pill"><b style="background:var(--salud)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.4C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.1C19.5 16.4 12 21 12 21z"/></svg></b>Salud</span>
-      <span class="pill"><b style="background:var(--eco)"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 9c0 1.7 3.1 3 7 3s7-1.3 7-3v3c0 1.7-3.1 3-7 3s-7-1.3-7-3zm0 6c0 1.7 3.1 3 7 3s7-1.3 7-3v3c0 1.7-3.1 3-7 3s-7-1.3-7-3z"/></svg></b>Economía</span>
-      <span class="pill"><b style="background:var(--planeta)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></b>Planeta</span>
+      <span class="pill"><b style="background:var(--riq)"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 9c0 1.7 3.1 3 7 3s7-1.3 7-3v3c0 1.7-3.1 3-7 3s-7-1.3-7-3zm0 6c0 1.7 3.1 3 7 3s7-1.3 7-3v3c0 1.7-3.1 3-7 3s-7-1.3-7-3z"/></svg></b>Riqueza</span>
+      <span class="pill"><b style="background:var(--rel)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4c2.2.8 3.5 2.8 3.5 5.6"/></svg></b>Relaciones</span>
     </div>
+    <div class="hero-cta rv"><a href="#apuntate" class="btn btn-go">Regístrate gratis ↓</a><small>Te lleva menos de un minuto.</small></div>
   </div>
 
   <div>
-  <p class="estreno rv"><span><strong>Estreno: lunes 11 de enero</strong> · Plató de Bellaterra</span></p>
+  <p class="estreno rv"><span><strong>Estreno: lunes 11 de enero, 20:00 h</strong></span></p>
   <div class="formcard rv" id="apuntate">
     <div class="fhead"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
-      <div><b>Apúntate al estreno</b><span>Gratis. Te mandamos el enlace antes.</span></div></div>
+      <div><b>Regístrate gratis</b><span>Te mandamos el enlace antes del directo.</span></div></div>
     <form class="f" id="form" novalidate>
-      <div><label for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" autocomplete="given-name" placeholder="Tu nombre" required></div>
+      <div class="two">
+        <div><label for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" autocomplete="given-name" placeholder="Tu nombre" required></div>
+        <div><label for="apellidos">Apellidos</label><input id="apellidos" name="apellidos" type="text" autocomplete="family-name" placeholder="Tus apellidos" required></div>
+      </div>
       <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="tu@email.com" required></div>
-      <div><label for="whatsapp">WhatsApp <span class="opt">(opcional)</span></label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="+34 600 000 000"></div>
-      <div><label>¿Ya tienes CSR?</label>
-        <div class="seg">
-          <input type="radio" name="tiene_csr" id="c1" value="Sí"><label for="c1">Sí</label>
-          <input type="radio" name="tiene_csr" id="c2" value="Todavía no"><label for="c2">Todavía no</label>
+      <div><label for="telefono">Teléfono (WhatsApp)</label>
+        <div class="tel">
+          <select id="prefijo" aria-label="Prefijo del país" autocomplete="tel-country-code">
+            <option value="+34" selected>🇪🇸 +34</option><option value="+351">🇵🇹 +351</option><option value="+376">🇦🇩 +376</option><option value="+33">🇫🇷 +33</option><option value="+39">🇮🇹 +39</option><option value="+49">🇩🇪 +49</option><option value="+44">🇬🇧 +44</option><option value="+41">🇨🇭 +41</option><option value="+32">🇧🇪 +32</option><option value="+31">🇳🇱 +31</option><option value="+353">🇮🇪 +353</option><option value="+358">🇫🇮 +358</option><option value="+40">🇷🇴 +40</option><option value="+212">🇲🇦 +212</option><option value="+52">🇲🇽 +52</option><option value="+54">🇦🇷 +54</option><option value="+57">🇨🇴 +57</option><option value="+56">🇨🇱 +56</option><option value="+51">🇵🇪 +51</option><option value="+593">🇪🇨 +593</option><option value="+58">🇻🇪 +58</option><option value="+55">🇧🇷 +55</option><option value="+1">🇺🇸 +1</option><option value="+66">🇹🇭 +66</option><option value="">Otro</option>
+          </select>
+          <input id="telefono" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="600 000 000" required>
         </div></div>
-      <div class="more" id="more"><div><label for="cuantos">¿Cuántos CSR tienes?</label><input id="cuantos" type="number" inputmode="numeric" min="1" step="1" placeholder="Ej.: 10"></div></div>
+      <div><label for="nacimiento">Año de nacimiento</label><input id="nacimiento" name="nacimiento" type="text" inputmode="numeric" autocomplete="bday-year" maxlength="4" placeholder="Ej.: 1975" required></div>
       <input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="ok"><input type="checkbox" id="acepto" required><span>Acepto que me escribáis para avisarme del directo. <a onclick="priv.showModal()">Privacidad</a></span></label>
+      <div class="oks">
+        <label class="ok"><input type="checkbox" id="acepto" required><span>Acepto la <a onclick="event.preventDefault();priv.showModal()">política de privacidad</a> y que me aviséis del directo por email y WhatsApp.</span></label>
+        <label class="ok"><input type="checkbox" id="newsletter"><span>Quiero recibir también la newsletter mensual.</span></label>
+      </div>
       <p class="err" id="err" role="alert"></p>
-      <button class="btn btn-go" id="send" type="submit">Quiero estar en el estreno →</button>
+      <button class="btn btn-go" id="send" type="submit">Registrarme gratis →</button>
       <div class="trustline"><span>Gratis</span><span>Sin spam</span><span>Baja cuando quieras</span></div>
     </form>
     <div class="done" aria-live="polite">
       <div class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <h3>¡Ya estás dentro<span id="who"></span>!</h3>
-      <p>Te escribiremos con el enlace antes del lunes 11 de enero.</p>
+      <p>Te mandaremos el enlace por email y WhatsApp antes del lunes 11 de enero a las 20:00 h.</p>
       <a class="btn btn-cal" id="ics" download="directo-csr.ics">📅 Añadir a mi calendario</a>
       <a class="btn btn-wa" id="share" target="_blank" rel="noopener">Invitar a alguien por WhatsApp</a>
     </div>
@@ -323,57 +329,59 @@
   <div class="cards">
     <div class="card rv" style="--c:var(--salud)"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.4C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.1C19.5 16.4 12 21 12 21z"/></svg></span>
       <h3>Salud</h3><p>Hábitos y energía para vivir con calma.</p></div>
-    <div class="card rv" style="--c:var(--eco)"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 9c0 1.7 3.1 3 7 3s7-1.3 7-3v3c0 1.7-3.1 3-7 3s-7-1.3-7-3zm0 6c0 1.7 3.1 3 7 3s7-1.3 7-3v3c0 1.7-3.1 3-7 3s-7-1.3-7-3z"/></svg></span>
-      <h3>Economía</h3><p>Educación financiera para una economía tranquila.</p></div>
-    <div class="card rv" style="--c:var(--planeta)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span>
-      <h3>Planeta</h3><p>El problema del plástico y cómo ayudar a limpiarlo.</p></div>
-  </div>
-</div></section>
-
-<section class="dark"><div class="wrap">
-  <div class="center">
-    <h2 class="rv">No vienes a mirar.<br><span class="accent">Vienes a participar.</span></h2>
-    <p class="lead rv">Noticias reales, la mirada de la IA y una entrevista cada semana.</p>
-  </div>
-  <div class="parts">
-    <div class="part rv"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="dots"><i></i><i></i><i></i></span></span><b>Pregunta en el chat</b><span>Desde el primer minuto.</span></div>
-    <div class="part rv"><span class="ck"><svg class="bars" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="8" width="4" height="12" rx="1.5"/><rect x="10" y="3" width="4" height="17" rx="1.5"/><rect x="16" y="11" width="4" height="9" rx="1.5"/></svg></span><b>Vota el tema</b><span>Cada jueves en Telegram.</span></div>
-    <div class="part rv"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><b>Sal en el directo</b><span>Cada semana destacamos a alguien.</span></div>
-    <div class="part rv"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4-2.5z" fill="currentColor"/></svg></span><b>Compártelo</b><span>Un clip de 60 segundos.</span></div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="center"><h2 class="rv">El estreno, <span class="accent">11 de enero</span></h2></div>
-  <div class="premiere">
-    <div class="card rv">
-      <ul class="agenda">
-        <li><span><b>Qué es Corsair y el CSR</b>, en dos minutos.</span></li>
-        <li><span><b>Tertul-IA</b> sobre salud, economía y planeta.</span></li>
-        <li><span><b>Entrevista</b> con un invitado que desvelamos pronto.</span></li>
-        <li><span><b>Próximos eventos presenciales</b>, que desvelamos en el directo.</span></li>
-      </ul>
-    </div>
-    <div class="card side rv">
-      <p class="q">Vívelo desde el primer día.</p>
-      <a href="#apuntate" class="btn btn-go">Reservar mi sitio →</a>
-    </div>
+    <div class="card rv" style="--c:var(--riq)"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 9c0 1.7 3.1 3 7 3s7-1.3 7-3v3c0 1.7-3.1 3-7 3s-7-1.3-7-3zm0 6c0 1.7 3.1 3 7 3s7-1.3 7-3v3c0 1.7-3.1 3-7 3s-7-1.3-7-3z"/></svg></span>
+      <h3>Riqueza</h3><p>Educación financiera para decidir con tranquilidad.</p></div>
+    <div class="card rv" style="--c:var(--rel)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4c2.2.8 3.5 2.8 3.5 5.6"/></svg></span>
+      <h3>Relaciones</h3><p>Personas y contactos con los que crecer y colaborar.</p></div>
   </div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
+  <div class="center"><h2 class="rv">Qué verás en <span class="accent">30 minutos</span></h2></div>
+  <div class="see rv">
+    <div class="tabs" role="tablist" aria-label="Contenido del directo">
+      <button class="tab" role="tab" type="button" id="t0" aria-controls="pic" aria-selected="true"><b>Qué es Corsair y el CSR</b><span>Cómo un residuo plástico se convierte en aceite reutilizable, explicado en dos minutos.</span></button>
+      <button class="tab" role="tab" type="button" id="t1" aria-controls="pic" aria-selected="false"><b>Tertul-IA</b><span>Las noticias de la semana sobre salud, riqueza y relaciones, comentadas con ayuda de la inteligencia artificial.</span></button>
+      <button class="tab" role="tab" type="button" id="t2" aria-controls="pic" aria-selected="false"><b>La entrevista</b><span>Una conversación cercana con un invitado que desvelaremos pronto.</span></button>
+      <button class="tab" role="tab" type="button" id="t3" aria-controls="pic" aria-selected="false"><b>Próximos eventos presenciales</b><span>Dónde y cuándo podemos vernos en persona. Lo contamos en el directo.</span></button>
+    </div>
+    <div class="pic" id="pic" role="tabpanel" aria-labelledby="t0">
+      <!-- Para poner fotos reales: sube la foto a img/ (formato 4:3) y cambia aquí el src -->
+      <img src="img/ver-corsair.svg" alt="Ilustración de una planta que transforma plástico en aceite" class="on">
+      <img src="img/ver-ia.svg" alt="Ilustración de una noticia comentada con inteligencia artificial" aria-hidden="true">
+      <img src="img/ver-entrevista.svg" alt="Ilustración de dos personas conversando en un plató" aria-hidden="true">
+      <img src="img/ver-eventos.svg" alt="Ilustración de un encuentro presencial con público" aria-hidden="true">
+    </div>
+    <div class="go"><a href="#apuntate" class="btn btn-go">Quiero verlo →</a></div>
+  </div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <div class="center"><h2 class="rv">Al registrarte <span class="accent">recibes</span></h2></div>
+  <div class="gets">
+    <div class="get rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 7l8.500 6 8.500-6"/></svg><b>Newsletter mensual</b><span>Lo más útil del mes, en un solo email.</span></div>
+    <div class="get rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.500v7l5.500-3.500z"/></svg><b>La grabación del directo</b><span>Para verlo cuando te vaya bien.</span></div>
+    <div class="get rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15.500l2 2 4-4"/></svg><b>Acceso anticipado a eventos</b><span>Te enteras antes de los encuentros presenciales.</span></div>
+    <div class="get rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.500 8.500 0 0 1-12.500 7.500L3.500 21l1.500-4.800A8.500 8.500 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/></svg><b>Canal de WhatsApp</b><span>Información y avisos, directos a tu móvil.</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="center"><h2 class="rv">Preguntas <span class="accent">frecuentes</span></h2></div>
   <div class="faq">
-    <details class="rv"><summary>¿Cuánto cuesta?</summary><p>Nada. Es gratuito y abierto.</p></details>
-    <details class="rv"><summary>¿Tengo que tener CSR?</summary><p>No. Es para quien ya lo tiene y para quien quiere conocer el proyecto.</p></details>
-    <details class="rv"><summary>¿Y si no puedo verlo en directo?</summary><p>Compartimos la grabación con la comunidad después de cada directo.</p></details>
-    <details class="rv"><summary>¿Me vais a vender algo?</summary><p>No. Compartimos información y datos reales, sin rentabilidades ni previsiones de precio. No es asesoramiento financiero.</p></details>
+    <details class="rv"><summary>¿Cuánto cuesta?</summary><p>Nada. El directo es gratuito.</p></details>
+    <details class="rv"><summary>¿Cómo entro al directo?</summary><p>Es online. Al registrarte te mandamos el enlace por email y WhatsApp antes de empezar, y solo tienes que abrirlo.</p></details>
+    <details class="rv"><summary>¿Y si un lunes no puedo a las 20:00&nbsp;h?</summary><p>Tendrás acceso a la grabación. No hace falta venir cada semana.</p></details>
+    <details class="rv"><summary>¿Tengo que saber de economía o de reciclaje?</summary><p>No. Lo explicamos todo desde cero y con palabras sencillas.</p></details>
+    <details class="rv"><summary>¿Quién lo organiza?</summary><p>El equipo de Corsair Connect en España. Hablamos de salud, riqueza y relaciones, y también de nuestro proyecto: Corsair y el CSR. Es contenido informativo, no asesoramiento financiero.</p></details>
+    <details class="rv"><summary>¿Para qué queréis mi teléfono?</summary><p>Para enviarte el enlace y los avisos por WhatsApp. No cedemos tus datos a nadie y puedes darte de baja cuando quieras.</p></details>
   </div>
 </div></section>
 
 <section class="final dark"><div class="wrap">
-  <h2 class="rv">Nos vemos el<br><span class="accent">lunes 11 de enero</span></h2>
-  <p class="lead rv">Gratis. Solo te pedimos 45 minutos.</p>
-  <a href="#apuntate" class="btn btn-go rv">Reservar mi sitio →</a>
+  <h2 class="rv">Empieza a cuidar<br><span class="accent">tu futuro</span></h2>
+  <p class="lead rv">Regístrate gratis y recibe el enlace del directo.</p>
+  <a href="#apuntate" class="btn btn-go rv">Registrarme gratis →</a>
 </div></section>
 
 <footer><div class="wrap">
@@ -381,19 +389,19 @@
   <span>Contenido informativo, no es asesoramiento financiero. · <a onclick="priv.showModal()">Privacidad</a></span>
 </div></footer>
 
-<div class="sticky" id="sticky"><a href="#apuntate" class="btn btn-go">Reservar mi sitio gratis →</a></div>
+<div class="sticky" id="sticky"><a href="#apuntate" class="btn btn-go">Regístrate gratis →</a></div>
 
 <dialog id="priv"><div class="in2">
   <h3>Privacidad</h3>
-  <p>Usamos tu nombre, email y WhatsApp solo para avisarte del Directo CSR y mandarte el enlace y los recordatorios. No los vendemos ni los cedemos a nadie.</p>
-  <p>Se guardan en una hoja de cálculo privada a la que solo accede el equipo organizador. Puedes pedir que los borremos respondiendo a cualquiera de nuestros mensajes.</p>
+  <p>Usamos tu nombre, email y teléfono para mandarte por email y WhatsApp el enlace, la grabación y los avisos del Directo CSR y de sus eventos. El año de nacimiento nos ayuda a conocer mejor a la audiencia. La newsletter mensual solo te llega si marcas su casilla. No vendemos ni cedemos tus datos a nadie.</p>
+  <p>Se guardan en una hoja de cálculo privada a la que solo accede el equipo organizador. Puedes darte de baja o pedir que los borremos respondiendo a cualquiera de nuestros mensajes.</p>
   <button class="btn" onclick="priv.close()">Entendido</button>
 </div></dialog>
 
 <script>
   // ====== CONFIG ======
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzTg5myVrdTP4nJGsNF56w3mA82UlrSohf9aZyPuCIeJfpspk4NrIBZ5NYWDBJmzpuykw/exec';                                    // URL /exec de Google Apps Script (hoja de inscripciones)
-  const ESTRENO  = new Date('2027-01-11T00:00:00+01:00'); // ponytail: cuenta hasta las 00:00; pon la hora real cuando se sepa (p. ej. T19:00:00)
+  const ESTRENO  = new Date('2027-01-11T20:00:00+01:00'); // primer directo; después cuenta hasta cada lunes a la misma hora
   const URL_WEB  = 'https://csrbellaterra.github.io/directo-csr/';
 
   addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
@@ -401,19 +409,45 @@
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
   document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*110+'ms';io.observe(el)});
 
-  // Cuenta atrás: cada número que cambia entra con animación
-  const pad=n=>String(n).padStart(2,'0');
-  function set(id,val){const el=document.getElementById(id),cur=el.dataset.v;if(cur==val)return;el.dataset.v=val;
-    el.innerHTML='<span>'+val+'</span>'+(cur!=null&&cur!='--'?'<span class="old">'+cur+'</span>':'')}
+  // Cuenta atrás: solo días y horas
   function tick(){
-    const s=Math.max(0,Math.floor((ESTRENO-Date.now())/1000));
-    const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
-    set('cd-d',d);set('cd-h',pad(h));set('cd-m',pad(m));set('cd-s',pad(s%60));
+    const now=Date.now(), t=new Date(ESTRENO);
+    while(t.getTime()+30*6e4<now) t.setDate(t.getDate()+7);
+    const h=Math.floor((t-now)/36e5), d=Math.floor(h/24), u=(n,a)=>'<b>'+n+'</b> '+a+(n===1?'':'s');
+    const fin=t.getTime()===ESTRENO.getTime()?'para el estreno':'para el próximo directo';
+    count.innerHTML=t<=now?'<b>Estamos en directo</b>':h<1?'Falta menos de una hora '+fin:
+      ((d||h)===1?'Falta ':'Faltan ')+(d?u(d,'día')+(h%24?' y '+u(h%24,'hora'):''):u(h,'hora'))+' '+fin;
   }
-  tick(); setInterval(tick,1000);
+  tick(); setInterval(tick,30000);
 
-  // Si tiene CSR, se despliega "¿Cuántos?"
-  document.querySelectorAll("[name=tiene_csr]").forEach(r=>r.onchange=()=>{const on=c1.checked;more.classList.toggle('open',on);if(on)setTimeout(()=>cuantos.focus(),250)});
+  // Qué verás: al elegir un tema cambia la imagen
+  const tabs=[...document.querySelectorAll('.tab')], pics=document.querySelectorAll('.pic img');
+  function pick(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;pics[j].classList.toggle('on',i===j);pics[j].toggleAttribute('aria-hidden',i!==j);if(i!==j)pics[j].setAttribute('aria-hidden','true')});pic.setAttribute('aria-labelledby','t'+i)}
+  tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();const n=(i+k+tabs.length)%tabs.length;pick(n);tabs[n].focus()}}});
+  pick(0);
+
+  // Teléfono: siempre prefijo + número en grupos de tres
+  const digits=v=>v.replace(/\D/g,'');
+  const group=v=>v.replace(/(\d{3})(?=\d)/g,'$1 ');
+  telefono.oninput=()=>{
+    const v=telefono.value.trim().replace(/^00/,'+');
+    if(v[0]==='+'){ // pegado o autocompletado con prefijo
+      const o=[...prefijo.options].filter(o=>o.value&&('+'+digits(v)).startsWith(o.value)).sort((a,b)=>b.value.length-a.value.length)[0];
+      if(o&&digits(v).length>o.value.length+5){prefijo.value=o.value;telefono.value=group(digits(v).slice(o.value.length-1))}
+      return;
+    }
+    if(telefono.selectionStart===telefono.value.length) telefono.value=group(digits(v));
+  };
+  telefono.onblur=()=>{if(telefono.value.trim()[0]!=='+')telefono.value=group(digits(telefono.value))};
+  // Se guarda como "(+34) 600 000 000": con el + delante, Google Sheets lo tomaría por una fórmula
+  function phone(){
+    const v=telefono.value.trim(), n=digits(v);
+    if(!prefijo.value) return /^\+/.test(v)&&n.length>=8&&n.length<=15?'(+) '+group(n):'';
+    if(v[0]==='+') return '';
+    const ok=prefijo.value==='+34'?/^[6-9]\d{8}$/.test(n):n.length>=6&&n.length<=13;
+    return ok?'('+prefijo.value+') '+group(n):'';
+  }
+  prefijo.onchange=()=>{telefono.placeholder=prefijo.value==='+34'?'600 000 000':prefijo.value?'Tu número':'+00 000 000 000'};
 
   // Botón fijo en móvil: se oculta cuando el formulario está a la vista
   const card=document.getElementById('apuntate');
@@ -423,36 +457,46 @@
   function upd(){sticky.classList.toggle('show',past&&!formVisible&&!card.classList.contains('sent'))}
 
   // Calendario (.ics): los 12 lunes desde el 11 de enero
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Corsair Connect//Directo CSR//ES','BEGIN:VEVENT',
-    'UID:directo-csr-2027@corsairconnect','DTSTAMP:20261221T000000Z','DTSTART;VALUE=DATE:20270111','DTEND;VALUE=DATE:20270112',
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Corsair Connect//Directo CSR//ES',
+    'BEGIN:VTIMEZONE','TZID:Europe/Madrid','BEGIN:STANDARD','DTSTART:19701025T030000','RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU','TZOFFSETFROM:+0200','TZOFFSETTO:+0100','END:STANDARD',
+    'BEGIN:DAYLIGHT','DTSTART:19700329T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU','TZOFFSETFROM:+0100','TZOFFSETTO:+0200','END:DAYLIGHT','END:VTIMEZONE','BEGIN:VEVENT',
+    'UID:directo-csr-2027@corsairconnect','DTSTAMP:20261229T000000Z','DTSTART;TZID=Europe/Madrid:20270111T200000','DTEND;TZID=Europe/Madrid:20270111T203000',
     'RRULE:FREQ=WEEKLY;BYDAY=MO;COUNT=12','SUMMARY:Cuida tu futuro · El Directo CSR',
-    'DESCRIPTION:45 minutos en directo: salud\\, economía y planeta.','URL:'+URL_WEB,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    'DESCRIPTION:En directo de 20:00 a 20:30 h: salud\\, riqueza y relaciones.','URL:'+URL_WEB,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:El Directo CSR empieza en 15 minutos','TRIGGER:-PT15M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   document.getElementById('ics').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
-  document.getElementById('share').href='https://wa.me/?text='+encodeURIComponent('Me he apuntado a «Cuida tu futuro», el Directo CSR: cada lunes 45 min sobre salud, economía y planeta. Estreno el lunes 11 de enero. Es gratis 👉 '+URL_WEB);
+  document.getElementById('share').href='https://wa.me/?text='+encodeURIComponent('Me he registrado en «Cuida tu futuro», el Directo CSR: cada lunes de 20:00 a 20:30 h, sobre salud, riqueza y relaciones. Estreno el lunes 11 de enero. Es gratis 👉 '+URL_WEB);
 
   // Envío a la hoja de Google
   const form=document.getElementById('form'), err=document.getElementById('err'), send=document.getElementById('send');
   form.onsubmit=async e=>{
     e.preventDefault(); err.textContent='';
-    if(!form.checkValidity()){
-      const bad=form.querySelector(':invalid');
-      err.textContent=bad.id==='acepto'?'Marca la casilla para que podamos escribirte.':bad.id==='email'?'Revisa tu email.':'Escribe tu nombre.';
-      bad.focus(); return;
-    }
+    const fail=(el,msg)=>{err.textContent=msg;el.setAttribute('aria-invalid','true');el.focus()};
+    form.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));
+    const tel=phone(), year=+nacimiento.value;
+    if(!form.nombre.value.trim()) return fail(form.nombre,'Escribe tu nombre.');
+    if(!apellidos.value.trim()) return fail(apellidos,'Escribe tus apellidos.');
+    if(!email.checkValidity()) return fail(email,'Revisa tu email.');
+    if(!tel) return fail(telefono,prefijo.value?'Revisa tu teléfono.':'Escribe tu teléfono con el + y el prefijo del país.');
+    if(!/^\d{4}$/.test(nacimiento.value)||year<1915||year>new Date().getFullYear()-14) return fail(nacimiento,'Escribe tu año de nacimiento con cuatro cifras. Hay que tener al menos 14 años.');
+    if(!acepto.checked) return fail(acepto,'Acepta la política de privacidad para poder avisarte.');
     if(form.web.value) return; // bot
     const d=new URLSearchParams(new FormData(form));
-    d.delete('web'); if(d.get('tiene_csr')==='Sí'&&cuantos.value) d.set('tiene_csr','Sí ('+cuantos.value+' CSR)'); d.append('origen',new URLSearchParams(location.search).get('utm_source')||document.referrer||'directo');
+    d.delete('web');
+    const news=newsletter.checked?'Sí':'No', origen=new URLSearchParams(location.search).get('utm_source')||document.referrer||'directo';
+    d.set('nombre',form.nombre.value.trim()+' '+apellidos.value.trim()); d.set('whatsapp',tel); d.set('newsletter',news);
+    // Año y newsletter van también dentro de "origen": así no se pierden si la hoja aún no tiene esas columnas
+    d.set('origen',origen+' | Nacimiento: '+year+' | Newsletter: '+news);
     send.disabled=true; send.textContent='Enviando…';
     try{
       if(!ENDPOINT) throw 0;
       await fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:d});
-      document.getElementById('who').textContent=', '+form.nombre.value.trim().split(' ')[0];
+      document.getElementById('who').textContent=', '+form.nombre.value.trim();
       card.classList.add('sent'); upd();
       card.scrollIntoView({behavior:'smooth',block:'center'});
     }catch(x){
       err.textContent='No se ha podido enviar. Prueba otra vez en un momento.';
     }
-    send.disabled=false; send.textContent='Quiero estar en el estreno →';
+    send.disabled=false; send.textContent='Registrarme gratis →';
   };
 </script>
 </body>

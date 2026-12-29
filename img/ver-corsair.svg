@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101426"/><stop offset=".6" stop-color="#0a1440"/><stop offset="1" stop-color="#0d48c8"/></linearGradient><linearGradient id="m" x1="0" x2="1"><stop offset="0" stop-color="#dfe7fb"/><stop offset=".5" stop-color="#a9bbe8"/><stop offset="1" stop-color="#6d83c0"/></linearGradient><radialGradient id="g"><stop offset="0" stop-color="#5b8cff" stop-opacity=".55"/><stop offset="1" stop-color="#5b8cff" stop-opacity="0"/></radialGradient></defs><rect width="800" height="600" fill="url(#bg)"/><circle cx="420" cy="290" r="300" fill="url(#g)"/>
+<g fill="none" stroke="#8fa6e0" stroke-width="16" stroke-linejoin="round"><path d="M200 350H300"/><path d="M400 170V120H540V200"/><path d="M470 330H505"/><path d="M590 400H640V430"/></g>
+<rect x="300" y="170" width="170" height="270" rx="42" fill="url(#m)"/><path d="M300 240h170M300 370h170" stroke="#5a70ad" stroke-width="5"/>
+<circle cx="385" cy="305" r="36" fill="#1a2350"/><path d="M385 280c17 20 20 28 20 34a20 20 0 0 1-40 0c0-9 11-16 20-34z" fill="#f4a261"/>
+<rect x="505" y="200" width="85" height="240" rx="36" fill="url(#m)"/><path d="M505 260h85M505 320h85M505 380h85" stroke="#5a70ad" stroke-width="5"/>
+<path d="M325 440v50M445 440v50M522 440v50M573 440v50" stroke="#8fa6e0" stroke-width="12"/>
+<rect x="60" y="490" width="680" height="10" rx="5" fill="#5b74bd"/>
+<g fill="#9fd8cf"><path d="M92 300h20v24l12 20v78a10 10 0 0 1-10 10H90a10 10 0 0 1-10-10v-78l12-20z"/><rect x="90" y="286" width="24" height="12" rx="3" fill="#2a9d8f"/><path d="M152 326h16v20l10 16v60a10 10 0 0 1-10 10h-16a10 10 0 0 1-10-10v-60l10-16z" opacity=".8"/><rect x="149" y="312" width="22" height="12" rx="3" fill="#2a9d8f"/></g>
+<rect x="60" y="434" width="150" height="12" rx="6" fill="#8fa6e0"/><path d="M80 446v44M190 446v44" stroke="#8fa6e0" stroke-width="8"/>
+<rect x="606" y="430" width="100" height="60" rx="10" fill="#e9c46a"/><path d="M656 442c9 11 11 15 11 19a11 11 0 0 1-22 0c0-5 6-9 11-19z" fill="#7a5a10"/></svg>
