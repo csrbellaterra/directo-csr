@@ -26,7 +26,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
   section{padding:104px 0}
@@ -160,6 +160,17 @@
   .tab[aria-selected=true]::after{color:var(--blue)}
   .tab:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
   .pic{position:relative;aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:#0a1440}
+  .picbox{display:grid;align-items:center;aspect-ratio:1169/1280} /* alto fijo: al cambiar de tema no salta la página */
+  .pic.tall{aspect-ratio:1169/1280;background:#003b57}
+  .zoom{position:absolute;inset:0;width:100%;border:0;background:none;cursor:zoom-in;display:none}
+  .pic.tall .zoom{display:block}
+  .zoom span{position:absolute;right:10px;bottom:8px;background:#fff;color:var(--ink);font:600 13px/1 var(--sans);padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+  .zoom:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+  #ver{border:0;padding:0;margin:auto;background:#003b57;border-radius:18px;overflow:hidden;width:min(1000px,calc(100vw - 24px));max-width:none;max-height:none}
+  #ver::backdrop{background:rgba(5,8,20,.8)}
+  #ver .scroll{overflow:auto;max-height:88vh;max-height:88svh;-webkit-overflow-scrolling:touch}
+  #ver img{display:block;width:100%;min-width:820px}
+  #ver .x{position:absolute;right:12px;top:12px;z-index:1;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--ink);font:400 28px/1 var(--sans);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
   .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s var(--ease)}
   .pic img.on{opacity:1}
   .see .go{grid-column:1/-1;text-align:center;margin-top:20px}
@@ -200,8 +211,8 @@
   #priv h3{font-size:28px;color:var(--ink)}
   #priv .btn{width:100%;margin-top:8px;background:var(--ink);color:#fff}
 
-  .sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;transform:translateY(160%);transition:transform .45s cubic-bezier(.2,.7,.2,1);display:none}
-  .sticky.show{transform:none}
+  .sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;transform:translateY(24px);opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .25s,visibility 0s .35s;display:none} /* visibility: Safari deja ver lo que hay detrás de su barra */
+  .sticky.show{transform:none;opacity:1;visibility:visible;transition-delay:0s}
   .sticky .btn{width:100%;height:56px;font-size:16px}
 
   /* entrada: más visible */
@@ -213,6 +224,7 @@
   @media (max-width:960px){
     .hero-grid{grid-template-columns:1fr;gap:0}
     .see{grid-template-columns:1fr}
+    .picbox{aspect-ratio:auto}
     .sticky{display:block}
     /* primera pantalla completa: qué es, cuándo y un solo botón; el formulario, justo debajo */
     .hero{padding-top:0}
@@ -249,14 +261,14 @@
     .pill{font-size:13px;gap:6px;padding:5px 10px 5px 5px}
     .tab:not([aria-selected=true]) span{display:none}
   }
-  /* móviles bajitos: que el botón se vea siempre sin bajar */
-  @media (max-width:600px) and (max-height:700px){
-    .intro{padding:10px 0 14px}
-    .hero .sub{font-size:24px}
-    .what{font-size:16px;margin-top:10px}
-    .when{font-size:16px;margin-top:12px}
-    .pills{margin-top:12px}
-    .hero-cta{margin-top:16px}.hero-cta .btn{height:54px}.hero-cta small{margin-top:8px}
+  /* móviles bajitos: que el botón se vea sin bajar. En svh y no con max-height, para que nada se mueva cuando Safari esconde su barra */
+  @media (max-width:600px){
+    .intro{--k:clamp(0px,calc((100svh - 600px)*.1),12px);padding:calc(10px + var(--k)) 0 calc(14px + var(--k))}
+    .what{font-size:17px;margin-top:calc(8px + var(--k))}
+    .when{margin-top:calc(10px + var(--k))}
+    .pills{margin-top:calc(10px + var(--k))}
+    .hero-cta{margin-top:calc(14px + var(--k))}
+    .hero-cta .btn{height:56px}
   }
   @media (min-width:601px) and (max-width:960px){.hero-cta{max-width:420px;width:100%}}
   @media (max-width:360px){.two{grid-template-columns:1fr}}
@@ -346,13 +358,14 @@
       <button class="tab" role="tab" type="button" id="t2" aria-controls="pic" aria-selected="false"><i class="ti" style="--c:var(--salud)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></i><b>La entrevista</b><span>Una conversación cercana con un invitado que desvelaremos pronto.</span></button>
       <button class="tab" role="tab" type="button" id="t3" aria-controls="pic" aria-selected="false"><i class="ti" style="--c:var(--riq)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></i><b>Próximos eventos presenciales</b><span>Dónde y cuándo podemos vernos en persona. Lo contamos en el directo.</span></button>
     </div>
-    <div class="pic" id="pic" role="tabpanel" aria-labelledby="t0">
+    <div class="picbox"><div class="pic tall" id="pic" role="tabpanel" aria-labelledby="t0">
       <!-- Para poner fotos reales: sube la foto a img/ (formato 4:3) y cambia aquí el src -->
-      <img src="img/ver-corsair.svg" alt="Ilustración de una planta que transforma plástico en aceite" class="on">
+      <img src="img/corsair-socios.jpg" class="on" alt="Corsair y sus socios: acuerdos con Shell, Control Union, HUBLine, LOLC Holdings, Diversey y One.Bali">
       <img src="img/ver-ia.svg" alt="Ilustración de una noticia comentada con inteligencia artificial" aria-hidden="true">
       <img src="img/ver-entrevista.svg" alt="Ilustración de dos personas conversando en un plató" aria-hidden="true">
       <img src="img/ver-eventos.svg" alt="Ilustración de un encuentro presencial con público" aria-hidden="true">
-    </div>
+      <button class="zoom" type="button" onclick="ver.showModal()" aria-label="Ampliar la imagen de Corsair y sus socios"><span>Ampliar</span></button>
+    </div></div>
     <div class="go"><a href="#apuntate" class="btn btn-go">Quiero verlo →</a></div>
   </div>
 </div></section>
@@ -398,6 +411,11 @@
   <button class="btn" onclick="priv.close()">Entendido</button>
 </div></dialog>
 
+<dialog id="ver" aria-label="Corsair y sus socios">
+  <button class="x" type="button" onclick="ver.close()" aria-label="Cerrar" autofocus>×</button>
+  <div class="scroll"><img src="img/corsair-socios.jpg" loading="lazy" alt="Corsair y sus socios: acuerdos con Shell, Control Union, HUBLine, LOLC Holdings, Diversey y One.Bali"></div>
+</dialog>
+
 <script>
   // ====== CONFIG ======
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzTg5myVrdTP4nJGsNF56w3mA82UlrSohf9aZyPuCIeJfpspk4NrIBZ5NYWDBJmzpuykw/exec';                                    // URL /exec de Google Apps Script (hoja de inscripciones)
@@ -422,9 +440,10 @@
 
   // Qué verás: al elegir un tema cambia la imagen
   const tabs=[...document.querySelectorAll('.tab')], pics=document.querySelectorAll('.pic img');
-  function pick(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;pics[j].classList.toggle('on',i===j);pics[j].toggleAttribute('aria-hidden',i!==j);if(i!==j)pics[j].setAttribute('aria-hidden','true')});pic.setAttribute('aria-labelledby','t'+i)}
+  function pick(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;pics[j].classList.toggle('on',i===j);pics[j].toggleAttribute('aria-hidden',i!==j);if(i!==j)pics[j].setAttribute('aria-hidden','true')});pic.setAttribute('aria-labelledby','t'+i);pic.classList.toggle('tall',i===0)}
   tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();const n=(i+k+tabs.length)%tabs.length;pick(n);tabs[n].focus()}}});
   pick(0);
+  ver.onclick=e=>{if(e.target===ver)ver.close()};
 
   // Teléfono: siempre prefijo + número en grupos de tres
   const digits=v=>v.replace(/\D/g,'');
@@ -449,12 +468,16 @@
   }
   prefijo.onchange=()=>{telefono.placeholder=prefijo.value==='+34'?'600 000 000':prefijo.value?'Tu número':'+00 000 000 000'};
 
-  // Botón fijo en móvil: se oculta cuando el formulario está a la vista
   const card=document.getElementById('apuntate');
-  let formVisible=true, past=false;
-  new IntersectionObserver(e=>{formVisible=e[0].isIntersecting;upd()}).observe(card);
+  // Los botones bajan al formulario sin cambiar la dirección de la página (#apuntate)
+  document.querySelectorAll('a[href="#apuntate"]').forEach(a=>a.onclick=e=>{e.preventDefault();card.scrollIntoView({behavior:'smooth',block:'start'})});
+
+  // Botón fijo en móvil: se oculta cuando el formulario u otro botón de registro está a la vista
+  let past=false; const vistos=new Set([card]);
+  const ob=new IntersectionObserver(es=>{es.forEach(e=>vistos[e.isIntersecting?'add':'delete'](e.target));upd()});
+  [card,...document.querySelectorAll('.hero-cta .btn,.go .btn,.final .btn')].forEach(e=>ob.observe(e));
   addEventListener('scroll',()=>{past=scrollY>innerHeight*.6;upd()},{passive:true});
-  function upd(){sticky.classList.toggle('show',past&&!formVisible&&!card.classList.contains('sent'))}
+  function upd(){sticky.classList.toggle('show',past&&!vistos.size&&!card.classList.contains('sent'))}
 
   // Calendario (.ics): los 12 lunes desde el 11 de enero
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Corsair Connect//Directo CSR//ES',
@@ -464,7 +487,7 @@
     'RRULE:FREQ=WEEKLY;BYDAY=MO;COUNT=12','SUMMARY:Cuida tu futuro · El Directo CSR',
     'DESCRIPTION:En directo de 20:00 a 20:30 h: salud\\, riqueza y relaciones.','URL:'+URL_WEB,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:El Directo CSR empieza en 15 minutos','TRIGGER:-PT15M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   document.getElementById('ics').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
-  document.getElementById('share').href='https://wa.me/?text='+encodeURIComponent('Me he registrado en «Cuida tu futuro», el Directo CSR: cada lunes de 20:00 a 20:30 h, sobre salud, riqueza y relaciones. Estreno el lunes 11 de enero. Es gratis 👉 '+URL_WEB);
+  document.getElementById('share').href='https://wa.me/?text='+encodeURIComponent('Me he registrado en «Cuida tu futuro», el Directo CSR: cada lunes de 20:00 a 20:30 h, sobre salud, riqueza y relaciones. Estreno el lunes 11 de enero. Es gratis. Regístrate aquí: '+URL_WEB);
 
   // Envío a la hoja de Google
   const form=document.getElementById('form'), err=document.getElementById('err'), send=document.getElementById('send');
