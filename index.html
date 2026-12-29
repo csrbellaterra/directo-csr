@@ -362,7 +362,7 @@
     <div class="picbox"><div class="pic tall big" id="pic" role="tabpanel" aria-labelledby="t0">
       <!-- Para poner fotos reales: sube la foto a img/ (formato 4:3) y cambia aquí el src -->
       <img src="img/corsair-socios.jpg" class="on" alt="Corsair y sus socios: acuerdos con Shell, Control Union, HUBLine, LOLC Holdings, Diversey y One.Bali">
-      <img src="img/ver-ia.svg" alt="Ilustración de una noticia comentada con inteligencia artificial" aria-hidden="true">
+      <img src="img/tertul-ia.jpg" alt="Ilustración: dos presentadores y una inteligencia artificial comentan las noticias de la semana sobre salud, riqueza y relaciones" aria-hidden="true">
       <img src="img/entrevista.jpg" alt="Dos personas conversando ante los micrófonos en un plató" aria-hidden="true">
       <img src="img/corsair-day.jpg" style="object-fit:contain;background:#0c323f" alt="Corsair Day Barcelona: sábado 30 de enero de 2027, de 10:00 a 17:00, en Nodus Barberà (Barberà del Vallès). Precio: 49 €, comida incluida. Con Lluis Riba y, como invitado especial, Andrea Cerio" aria-hidden="true">
       <button class="zoom" type="button" id="zoom" aria-label="Ampliar la imagen"><span>Ampliar</span></button>
@@ -441,7 +441,7 @@
 
   // Qué verás: al elegir un tema cambia la imagen
   const tabs=[...document.querySelectorAll('.tab')], pics=document.querySelectorAll('.pic img');
-  function pick(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;pics[j].classList.toggle('on',i===j);pics[j].toggleAttribute('aria-hidden',i!==j);if(i!==j)pics[j].setAttribute('aria-hidden','true')});pic.setAttribute('aria-labelledby','t'+i);pic.classList.toggle('tall',i!==1);pic.classList.toggle('big',i===0||i===3);pic.classList.toggle('up',i===3)}
+  function pick(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;pics[j].classList.toggle('on',i===j);pics[j].toggleAttribute('aria-hidden',i!==j);if(i!==j)pics[j].setAttribute('aria-hidden','true')});pic.setAttribute('aria-labelledby','t'+i);pic.classList.toggle('big',i===0||i===3);pic.classList.toggle('up',i===3)}
   tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();const n=(i+k+tabs.length)%tabs.length;pick(n);tabs[n].focus()}}});
   pick(0);
   zoom.onclick=()=>{const o=document.querySelector('.pic img.on');verimg.src=o.src;verimg.alt=o.alt;verimg.style.minWidth=o.src.includes('socios')?'':'620px';ver.showModal();ver.querySelector('.scroll').scrollTo(0,0)};
