@@ -163,8 +163,9 @@
   .picbox{display:grid;align-items:center;aspect-ratio:1169/1280} /* alto fijo: al cambiar de tema no salta la página */
   .pic.tall{aspect-ratio:1169/1280;background:#003b57}
   .zoom{position:absolute;inset:0;width:100%;border:0;background:none;cursor:zoom-in;display:none}
-  .pic.tall .zoom{display:block}
+  .pic.big .zoom{display:block}
   .zoom span{position:absolute;right:10px;bottom:8px;background:#fff;color:var(--ink);font:600 13px/1 var(--sans);padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+  .up .zoom span{top:10px;bottom:auto}
   .zoom:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
   #ver{border:0;padding:0;margin:auto;background:#003b57;border-radius:18px;overflow:hidden;width:min(1000px,calc(100vw - 24px));max-width:none;max-height:none}
   #ver::backdrop{background:rgba(5,8,20,.8)}
@@ -358,13 +359,13 @@
       <button class="tab" role="tab" type="button" id="t2" aria-controls="pic" aria-selected="false"><i class="ti" style="--c:var(--salud)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></i><b>La entrevista</b><span>Una conversación cercana con un invitado que desvelaremos pronto.</span></button>
       <button class="tab" role="tab" type="button" id="t3" aria-controls="pic" aria-selected="false"><i class="ti" style="--c:var(--riq)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></i><b>Próximos eventos presenciales</b><span>Dónde y cuándo podemos vernos en persona. Lo contamos en el directo.</span></button>
     </div>
-    <div class="picbox"><div class="pic tall" id="pic" role="tabpanel" aria-labelledby="t0">
+    <div class="picbox"><div class="pic tall big" id="pic" role="tabpanel" aria-labelledby="t0">
       <!-- Para poner fotos reales: sube la foto a img/ (formato 4:3) y cambia aquí el src -->
       <img src="img/corsair-socios.jpg" class="on" alt="Corsair y sus socios: acuerdos con Shell, Control Union, HUBLine, LOLC Holdings, Diversey y One.Bali">
       <img src="img/ver-ia.svg" alt="Ilustración de una noticia comentada con inteligencia artificial" aria-hidden="true">
-      <img src="img/ver-entrevista.svg" alt="Ilustración de dos personas conversando en un plató" aria-hidden="true">
-      <img src="img/ver-eventos.svg" alt="Ilustración de un encuentro presencial con público" aria-hidden="true">
-      <button class="zoom" type="button" onclick="ver.showModal()" aria-label="Ampliar la imagen de Corsair y sus socios"><span>Ampliar</span></button>
+      <img src="img/entrevista.jpg" alt="Dos personas conversando ante los micrófonos en un plató" aria-hidden="true">
+      <img src="img/corsair-day.jpg" style="object-fit:contain;background:#0c323f" alt="Corsair Day Barcelona: sábado 30 de enero de 2027, de 10:00 a 17:00, en Nodus Barberà (Barberà del Vallès). Precio: 49 €, comida incluida. Con Lluis Riba y, como invitado especial, Andrea Cerio" aria-hidden="true">
+      <button class="zoom" type="button" id="zoom" aria-label="Ampliar la imagen"><span>Ampliar</span></button>
     </div></div>
     <div class="go"><a href="#apuntate" class="btn btn-go">Quiero verlo →</a></div>
   </div>
@@ -411,9 +412,9 @@
   <button class="btn" onclick="priv.close()">Entendido</button>
 </div></dialog>
 
-<dialog id="ver" aria-label="Corsair y sus socios">
+<dialog id="ver" aria-label="Imagen ampliada">
   <button class="x" type="button" onclick="ver.close()" aria-label="Cerrar" autofocus>×</button>
-  <div class="scroll"><img src="img/corsair-socios.jpg" loading="lazy" alt="Corsair y sus socios: acuerdos con Shell, Control Union, HUBLine, LOLC Holdings, Diversey y One.Bali"></div>
+  <div class="scroll"><img id="verimg" src="data:," alt=""></div>
 </dialog>
 
 <script>
@@ -440,9 +441,10 @@
 
   // Qué verás: al elegir un tema cambia la imagen
   const tabs=[...document.querySelectorAll('.tab')], pics=document.querySelectorAll('.pic img');
-  function pick(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;pics[j].classList.toggle('on',i===j);pics[j].toggleAttribute('aria-hidden',i!==j);if(i!==j)pics[j].setAttribute('aria-hidden','true')});pic.setAttribute('aria-labelledby','t'+i);pic.classList.toggle('tall',i===0)}
+  function pick(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;pics[j].classList.toggle('on',i===j);pics[j].toggleAttribute('aria-hidden',i!==j);if(i!==j)pics[j].setAttribute('aria-hidden','true')});pic.setAttribute('aria-labelledby','t'+i);pic.classList.toggle('tall',i!==1);pic.classList.toggle('big',i===0||i===3);pic.classList.toggle('up',i===3)}
   tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();const n=(i+k+tabs.length)%tabs.length;pick(n);tabs[n].focus()}}});
   pick(0);
+  zoom.onclick=()=>{const o=document.querySelector('.pic img.on');verimg.src=o.src;verimg.alt=o.alt;verimg.style.minWidth=o.src.includes('socios')?'':'620px';ver.showModal();ver.querySelector('.scroll').scrollTo(0,0)};
   ver.onclick=e=>{if(e.target===ver)ver.close()};
 
   // Teléfono: siempre prefijo + número en grupos de tres
